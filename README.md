@@ -1,110 +1,162 @@
-# 🏛️ Municipal Services Application – Task 3 Reports
+# Municipal Services Application – Task 3
 
-## 🔗 Links
-- **Demo Video:** [https://studio.youtube.com/video/54SkerS9ESw/edit](https://studio.youtube.com/video/54SkerS9ESw/edit)
-
----
-
-## 🧩 Implementation Report
-
-### Overview
-The Municipal Services Application Task 3 focused on implementing the **Service Request Status** functionality, integrating advanced data structures and algorithms to manage, organise, and display service request information efficiently. The application allows users to track the progress of service requests using unique identifiers and view dependencies between requests.
+## Links
+- **GitHub Repository:** [ST10275135_MUNICIPALSERVICE-APP](https://github.com/VCCT-PROG7312-2025-G1/ST10275135_MUNICIPALSERVICE-APP)  
+- **Demo Video:** [Watch Demo](https://studio.youtube.com/video/54SkerS9ESw/edit)  
 
 ---
 
-### How to Compile and Run
-1. Open the solution in **Visual Studio 2022 or later**.  
-2. Build the solution: **Ctrl + Shift + B**  
-3. Run the application: **F5** or **Ctrl + F5**  
-4. On the main menu, select **Service Request Status** to view and interact with requests.  
-5. Use the **Search by ID** field to locate specific service requests.  
-6. Click **Show Dependencies** to display dependent service requests.  
-7. Click **Refresh** to reload the list of service requests after any updates.  
+### 1. Introduction
+The **Service Request Status** feature is a core component of the Municipal Services Application. It enables users to:
+
+- Track service requests submitted to the municipality  
+- Search for specific requests using a unique identifier  
+- View dependency relationships between requests (e.g., Request B cannot start until Request A is complete)  
+
+To support these operations efficiently, the system integrates advanced data structures such as:
+
+- **Binary Search Trees (BST)**  
+- **AVL Trees**  
+- **Min-Heaps**  
+- **Graphs**  
+
+Supporting structures include **Linked Lists**, **Queues**, **Stacks**, and **Sets**. These structures were chosen for their ability to handle large datasets while providing fast retrieval, organized storage, and intuitive navigation.
+
+This README explains how to compile and run the system, followed by a detailed breakdown of the implemented data structures, their purpose, and efficiency benefits.
 
 ---
 
-## 🧮 Implemented Data Structures
+### 2. How to Compile and Run the Application
 
-### 1. Binary Search Tree (BST)
-- **Role:** Efficiently stores and retrieves service requests by unique ID.  
-- **Contribution:** Searching a request by ID has O(log n) average complexity.  
-- **Example:** The user enters REQ002 → BST quickly locates and displays the request.  
+#### Prerequisites
+- Visual Studio 2022 or later  
+- .NET SDK matching the project’s framework version  
 
-### 2. AVL Tree
-- **Role:** Self-balancing BST for ordered traversal of requests by date.  
-- **Contribution:** Maintains balance automatically, ensuring O(log n) insertion, deletion, and search.  
-- **Example:** Service requests sorted chronologically for reporting purposes.  
+#### Steps
+1. **Open the Solution**  
+   - Navigate to the project folder  
+   - Double-click the `.sln` file to open in Visual Studio  
 
-### 3. MinHeap
-- **Role:** Prioritises requests by submission date (older = higher priority).  
-- **Contribution:** Supports priority-based views efficiently.  
-- **Example:** The oldest pending requests appear at the top of the display.  
+2. **Build the Solution**  
+   - Press `Ctrl + Shift + B`  
+   - Visual Studio will compile all projects and check for errors  
 
-### 4. Graph
-- **Role:** Represents service request dependencies.  
-- **Contribution:** Supports depth-first search traversal to track progress and identify connected requests.  
-- **Example:** Selecting REQ005 and clicking Show Dependencies displays the chain of dependent requests.  
+3. **Run the Application**  
+   - Press `F5` to run with debugging  
+   - Press `Ctrl + F5` to run without debugging  
 
-### 5. Custom Data Structures
-- **Linked List, Queue, Stack, Set** used for managing requests by status, storing recently resolved requests, and ensuring uniqueness where required.  
-
-### 6. Optional Advanced Structures
-- **Red-Black Tree / Minimum Spanning Tree:** Not implemented as dependencies were unweighted; can be added for enhanced efficiency in complex scenarios.  
+4. **Using the Service Request Status Feature**  
+   - From the main menu, select **Service Request Status**  
+   - Use **Search by ID** to locate a specific request  
+   - Select any request and click **Show Dependencies** to view linked requests  
+   - Click **Refresh** to reload updated data  
 
 ---
 
-## 📘 Project Completion Report
+### 3. Implemented Data Structures
 
-### Challenges Faced
-1. Integrating multiple data structures – Ensuring that BST, AVL Tree, Heap, and Graph work together without data conflicts required careful design.  
-2. Dependency management – Initially, new service requests did not appear in the dependency graph. This was resolved by adding sample edges and ensuring the repository updated correctly.  
-3. UI responsiveness – Maintaining a smooth and accurate DataGridView while reflecting changes in multiple underlying structures required event handling and refresh logic.  
-4. Data persistence – Since the application currently uses in-memory storage, refreshing the form rebuilds data structures dynamically.  
+#### 3.1 Binary Search Tree (BST)
+**Purpose:**  
+Stores and retrieves service requests by unique request ID (e.g., REQ001, REQ045).  
 
----
+**Why a BST?**  
+- Fast searching: O(log n) on average  
+- Structured storage: Left child < parent < right child  
+- Intuitive traversal options  
 
-### Solutions Implemented
-- Created a unified repository (**ServiceRequestRepository**) to feed all data structures.  
-- Implemented refresh functionality to rebuild trees, heap, and graph whenever data changes.  
-- Validated user inputs to avoid invalid or incomplete service requests.  
-- Used depth-first traversal (**DFS**) to display request dependencies clearly.  
+**Efficiency:**  
+- Quickly narrows the search area instead of scanning all requests (O(n))  
+- Explores only one path from root → leaf  
 
----
-
-### Key Learnings
-- Improved understanding of **binary trees, AVL trees, heaps, and graphs**.  
-- Learned to combine multiple data structures efficiently for real-world applications.  
-- Developed skills in **Windows Forms UI design**, **event handling**, and **data binding**.  
-- Gained experience in **problem-solving**, **debugging complex logic**, and integrating algorithms in practical software.  
+**Example:**  
+When searching for `REQ002`, the BST performs comparisons until the request is found, ensuring instant lookups even with hundreds of requests.
 
 ---
 
-## 💡 Technology Recommendations
+#### 3.2 AVL Tree (Self-Balancing BST)
+**Purpose:**  
+Stores requests sorted by submission date or status.  
 
-### 1. Database Integration (SQL Server / SQLite)
-- **Current storage is in-memory**; a database would allow persistent storage and multi-user access.  
-- **Benefit:** All service requests and updates are retained across sessions.  
+**Why an AVL Tree?**  
+- Prevents unbalanced trees that slow down operations  
+- Automatically rotates to maintain balance  
 
-### 2. Graphical Data Visualization
-- Use a charting library (e.g., **LiveCharts**) to visualise dependencies and request status.  
-- **Benefit:** Makes dependency relationships clearer and easier to interpret.  
+**Efficiency:**  
+- Guarantees O(log n) performance for insert, delete, and search  
+- Perfect for chronological reports or sorted lists  
 
-### 3. REST API Layer
-- Implement a backend API to allow mobile and web clients to submit and track requests.  
-- **Benefit:** Enables future expansion to cross-platform use.  
-
-### 4. Red-Black Tree / Weighted Graph for Dependencies
-- If dependency relationships become complex with weights (priority, severity), these structures will optimise retrieval and reporting.  
-
----
-
-## 🔄 Updates Based on Feedback
-- Added dropdown selection for **Resident vs Employee** login.  
-- Fixed UI navigation to prevent non-employee features appearing for employees.  
-- Implemented refresh logic to ensure dashboards update after adding or resolving requests.  
-- Added **sample data** (15+ events and service requests) for demonstration purposes.  
+**Example in App:**  
+Requests added in order: REQ010, REQ003, REQ100, REQ050  
+- AVL rotates to stay balanced  
+- Sorted output is instantaneous  
 
 ---
 
-## ✅ Conclusion
-Task 3 of the Municipal Services Application is complete, with fully functional **Service Request Status** management. All key data structures have been implemented, and the application is able to efficiently display, search, and manage service requests. Minor enhancements (persistent storage, advanced visualization, weighted MST) could further improve performance and usability.
+#### 3.3 Min-Heap
+**Purpose:**  
+Manages priority-based sorting:  
+- Oldest requests first  
+- Highest-priority issues first  
+
+**Why a Heap?**  
+- Extract-Min: O(1)  
+- Insert: O(log n)  
+
+**Efficiency:**  
+- No need to re-sort every refresh  
+- Oldest requests are always accessible  
+
+**Example:**  
+Show Oldest Pending Requests:  
+1. REQ001 (oldest)  
+2. REQ003  
+3. REQ005  
+
+---
+
+#### 3.4 Graph (Adjacency List / Matrix)
+**Purpose:**  
+Represents dependencies between service requests.  
+
+**Why a Graph?**  
+- Dependencies form connections, not linear lists  
+- Can represent parent → child requests, parallel dependencies, and chains of related work  
+
+**Efficiency:**  
+- Depth-First Search (DFS) efficiently traces dependency chains  
+- Detects cycles  
+- Visualizes connected requests  
+
+**Example:**  
+User selects `REQ005` → Show Dependencies:  
+- DFS explores connected nodes  
+- Output: `REQ005 → REQ003 → REQ001`  
+
+---
+
+#### 3.5 Supporting Data Structures
+- **Linked List:** Efficient insertion at beginning/end, stores recently completed requests  
+- **Queue:** Processes requests in order received (FIFO), useful for background sync  
+- **Stack:** Supports DFS traversal and undo-like operations  
+- **Set:** Prevents duplicates when tracking dependencies  
+
+---
+
+#### 3.6 Optional Advanced Structures (Not Implemented)
+- **Red-Black Tree:** Relaxed self-balancing tree for very large datasets  
+- **Minimum Spanning Tree (MST):** Could optimize weighted dependencies  
+
+---
+
+### 4. Conclusion
+The Service Request Status feature is built with efficient data structures to provide:
+
+- Fast searching (BST for ID lookup)  
+- Chronological sorting (AVL Tree)  
+- Priority management (Min-Heap)  
+- Relationship tracking (Graph)  
+
+This ensures the application remains responsive, scalable, and capable of handling real-world municipal service workflows efficiently.
+
+---
+
